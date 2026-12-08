@@ -7,6 +7,19 @@
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>CLEANER</title>
+    <script>
+      // Aplica el tema antes de pintar la página para evitar un destello blanco.
+      // Debe coincidir con src/lib/tema.ts
+      ;(function () {
+        var t = 'sistema'
+        try { t = localStorage.getItem('cleaner-tema') || 'sistema' } catch (e) {}
+        var oscuro = t === 'oscuro' || (t === 'sistema' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        if (oscuro) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1c1917')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

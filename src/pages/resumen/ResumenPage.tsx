@@ -114,7 +114,7 @@ export function ResumenPage() {
     <>
       <Cabecera titulo="Resumen mensual" subtitulo="Cuentan los servicios marcados como realizados" />
 
-      <div className="mb-5 flex items-center justify-between rounded-xl border border-stone-200 bg-white p-1.5">
+      <div className="mb-5 flex items-center justify-between rounded-xl border border-stone-200 bg-superficie p-1.5">
         <button onClick={() => irA(moverMes(mes, -1))} className="rounded-lg p-2 hover:bg-stone-100" aria-label="Mes anterior">
           <ChevronLeft className="size-5" />
         </button>
@@ -134,10 +134,10 @@ export function ResumenPage() {
       {data && (realizados.length > 0 || programados.length > 0) && (
         <div className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl bg-marca-700 p-4 text-white shadow-sm">
-              <p className="text-sm text-marca-100">Beneficio de la empresa</p>
+            <div className="rounded-xl bg-acento p-4 text-white shadow-sm">
+              <p className="text-sm text-white/80">Beneficio de la empresa</p>
               <p className="text-3xl font-semibold tabular-nums">{euros(beneficio)}</p>
-              <p className="mt-1 text-sm text-marca-100">{realizados.length} servicio(s) realizados</p>
+              <p className="mt-1 text-sm text-white/80">{realizados.length} servicio(s) realizados</p>
             </div>
             <Tarjeta className="p-4">
               <p className="text-sm text-stone-500">Previsto (programados)</p>

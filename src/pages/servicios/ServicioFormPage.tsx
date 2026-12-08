@@ -338,7 +338,7 @@ export function ServicioFormPage() {
                   aria-checked={form.categoria === valor}
                   onClick={() => cambiarCategoria(valor)}
                   className={`flex min-h-11 items-center justify-center gap-2 rounded-lg font-medium transition ${
-                    form.categoria === valor ? 'bg-white text-marca-800 shadow-sm' : 'text-stone-600 hover:text-stone-900'
+                    form.categoria === valor ? 'bg-superficie text-marca-800 shadow-sm' : 'text-stone-600 hover:text-stone-900'
                   }`}
                 >
                   <Icono className="size-5" /> {texto}

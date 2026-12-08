@@ -97,15 +97,15 @@ export function InicioPage() {
       )}
 
       <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-3">
-        <Link to="/resumen" className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm hover:border-marca-200 sm:p-4">
+        <Link to="/resumen" className="rounded-xl border border-stone-200 bg-superficie p-3 shadow-sm hover:border-marca-200 sm:p-4">
           <p className="text-xs text-stone-500 sm:text-sm">Beneficio del mes</p>
           <p className="text-base font-semibold text-marca-700 tabular-nums sm:text-2xl">{mes.loading ? '…' : euros(beneficioMes)}</p>
         </Link>
-        <Link to="/pagos" className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm hover:border-marca-200 sm:p-4">
+        <Link to="/pagos" className="rounded-xl border border-stone-200 bg-superficie p-3 shadow-sm hover:border-marca-200 sm:p-4">
           <p className="text-xs text-stone-500 sm:text-sm">Te deben</p>
           <p className="text-base font-semibold tabular-nums sm:text-2xl">{pendientes.loading ? '…' : euros(teDeben)}</p>
         </Link>
-        <Link to="/pagos" className="rounded-xl border border-stone-200 bg-white p-3 shadow-sm hover:border-marca-200 sm:p-4">
+        <Link to="/pagos" className="rounded-xl border border-stone-200 bg-superficie p-3 shadow-sm hover:border-marca-200 sm:p-4">
           <p className="text-xs text-stone-500 sm:text-sm">Debes pagar</p>
           <p className={`text-base font-semibold tabular-nums sm:text-2xl ${debes > 0 ? 'text-amber-700' : ''}`}>{pendientes.loading ? '…' : euros(debes)}</p>
         </Link>

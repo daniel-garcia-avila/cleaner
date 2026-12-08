@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useAuth } from '../lib/auth'
+import { SelectorTema } from './SelectorTema'
 
 interface Enlace {
   to: string
@@ -38,7 +39,7 @@ export const secundarios: Enlace[] = [
 function Logo() {
   return (
     <div className="flex items-center gap-2">
-      <div className="rounded-lg bg-marca-700 p-1.5 text-white">
+      <div className="rounded-lg bg-acento p-1.5 text-white">
         <Sparkles className="size-5" aria-hidden />
       </div>
       <span className="text-lg font-bold tracking-tight text-stone-900">CLEANER</span>
@@ -57,7 +58,7 @@ export function Layout() {
   return (
     <div className="min-h-dvh md:flex">
       {/* Menú lateral (ordenador) */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-stone-200 bg-white p-4 md:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-stone-200 bg-superficie p-4 md:flex">
         <div className="mb-6 px-2">
           <Logo />
         </div>
@@ -75,6 +76,9 @@ export function Layout() {
           ))}
         </nav>
         <div className="border-t border-stone-200 pt-3">
+          <div className="mb-3">
+            <SelectorTema />
+          </div>
           <p className="truncate px-3 pb-2 text-xs text-stone-500">{session?.user.email}</p>
           <button
             onClick={cerrarSesion}
@@ -86,7 +90,7 @@ export function Layout() {
       </aside>
 
       {/* Cabecera (móvil) */}
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-white/90 px-4 py-3 backdrop-blur md:hidden">
+      <header className="sticky top-0 z-10 border-b border-stone-200 bg-superficie/90 px-4 py-3 backdrop-blur md:hidden">
         <Logo />
       </header>
 
@@ -96,7 +100,7 @@ export function Layout() {
 
       {/* Barra inferior (móvil) */}
       <nav
-        className="safe-bottom fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white md:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-superficie md:hidden"
         aria-label="Principal"
       >
         <div className="grid grid-cols-5">

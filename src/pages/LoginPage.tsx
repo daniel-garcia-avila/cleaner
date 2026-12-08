@@ -64,7 +64,7 @@ export function LoginPage() {
     <div className="flex min-h-dvh items-center justify-center bg-gradient-to-b from-marca-50 to-stone-50 px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 rounded-2xl bg-marca-700 p-3 text-white shadow-sm">
+          <div className="mb-3 rounded-2xl bg-acento p-3 text-white shadow-sm">
             <Sparkles className="size-7" aria-hidden />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">CLEANER</h1>

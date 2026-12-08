@@ -1,7 +1,12 @@
 @import 'tailwindcss';
 
+/* El modo oscuro se activa con la clase .dark en <html> (ver src/lib/tema.ts) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Color de marca (teal) */
   --color-marca-50: #f0fdfa;
   --color-marca-100: #ccfbf1;
   --color-marca-200: #99f6e4;
@@ -10,6 +15,71 @@
   --color-marca-700: #0f766e;
   --color-marca-800: #115e59;
   --color-marca-900: #134e4a;
+
+  /* Colores semánticos: usa estos en vez de bg-white / bg-marca-700 */
+  --color-superficie: #ffffff; /* fondo de tarjetas, inputs y barras */
+  --color-acento: #0f766e; /* botón principal, logo */
+  --color-acento-hover: #115e59;
+}
+
+/*
+ * MODO OSCURO
+ * En lugar de poner "dark:" en cada clase, se invierten las escalas de color:
+ * los tonos claros (50-200) pasan a ser oscuros y los oscuros (600-900) claros.
+ * Así cualquier pantalla nueva funciona en oscuro sin tocar nada.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-superficie: #1c1917;
+  --color-acento: #0d9488;
+  --color-acento-hover: #0f766e;
+
+  /* Neutros (stone) invertidos */
+  --color-stone-50: #0f0e0d;
+  --color-stone-100: #292524;
+  --color-stone-200: #36312d;
+  --color-stone-300: #4a4440;
+  --color-stone-400: #78716c;
+  --color-stone-500: #a8a29e;
+  --color-stone-600: #cbc6c2;
+  --color-stone-700: #e2dfdc;
+  --color-stone-800: #f0eeec;
+  --color-stone-900: #fafaf9;
+
+  /* Marca */
+  --color-marca-50: #0f2e2b;
+  --color-marca-100: #134e4a;
+  --color-marca-200: #1d5f59;
+  --color-marca-600: #2dd4bf;
+  --color-marca-700: #5eead4;
+  --color-marca-800: #99f6e4;
+  --color-marca-900: #ccfbf1;
+
+  /* Estados */
+  --color-red-50: #2a1416;
+  --color-red-200: #5c2328;
+  --color-red-400: #f87171;
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+
+  --color-amber-50: #2b1f0c;
+  --color-amber-200: #5a4014;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-emerald-50: #0d2a20;
+  --color-emerald-200: #1a4d38;
+  --color-emerald-700: #6ee7b7;
+
+  --color-sky-50: #0c2233;
+  --color-sky-200: #164766;
+  --color-sky-700: #7dd3fc;
+
+  --color-violet-50: #221839;
+  --color-violet-700: #c4b5fd;
 }
 
 html {

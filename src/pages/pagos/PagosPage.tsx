@@ -102,7 +102,7 @@ export function PagosPage() {
             role="tab"
             aria-selected={pestana === valor}
             onClick={() => setPestana(valor)}
-            className={`rounded-lg px-3 py-2.5 text-left transition ${pestana === valor ? 'bg-white shadow-sm' : 'text-stone-600'}`}
+            className={`rounded-lg px-3 py-2.5 text-left transition ${pestana === valor ? 'bg-superficie shadow-sm' : 'text-stone-600'}`}
           >
             <span className="block text-sm">{texto}</span>
             <span className={`block text-lg font-semibold tabular-nums ${pestana === valor ? (valor === 'pagar' ? 'text-amber-700' : 'text-marca-700') : ''}`}>

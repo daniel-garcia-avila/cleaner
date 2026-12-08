@@ -176,7 +176,7 @@ export function LimpiadoraFormPage() {
         {!esNueva && (
           <div className="space-y-4">
             {form.telefono && (
-              <a href={`tel:${form.telefono.replace(/\s/g, '')}`} className="flex items-center gap-2 rounded-xl border border-stone-200 bg-white p-4 font-medium text-marca-700 hover:bg-marca-50">
+              <a href={`tel:${form.telefono.replace(/\s/g, '')}`} className="flex items-center gap-2 rounded-xl border border-stone-200 bg-superficie p-4 font-medium text-marca-700 hover:bg-marca-50">
                 <Phone className="size-5" /> Llamar
               </a>
             )}

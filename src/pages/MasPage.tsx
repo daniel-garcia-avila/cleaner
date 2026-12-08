@@ -3,6 +3,7 @@ import { ChevronRight, LogOut } from 'lucide-react'
 import { secundarios } from '../components/Layout'
 import { Cabecera, Tarjeta } from '../components/ui'
 import { useAuth } from '../lib/auth'
+import { SelectorTema } from '../components/SelectorTema'
 
 /** Menú "Más" de la barra inferior en el móvil. */
 export function MasPage() {
@@ -25,6 +26,11 @@ export function MasPage() {
           <LogOut className="size-5" />
           <span className="font-medium">Cerrar sesión</span>
         </button>
+      </Tarjeta>
+
+      <h2 className="mb-2 mt-6 px-1 text-sm font-semibold text-stone-500">Apariencia</h2>
+      <Tarjeta className="p-3">
+        <SelectorTema />
       </Tarjeta>
     </>
   )

@@ -53,7 +53,7 @@ export function ServiciosPage() {
       />
 
       {/* Selector de mes */}
-      <div className="mb-3 flex items-center justify-between rounded-xl border border-stone-200 bg-white p-1.5">
+      <div className="mb-3 flex items-center justify-between rounded-xl border border-stone-200 bg-superficie p-1.5">
         <button onClick={() => cambiarParam('mes', moverMes(mes, -1))} className="rounded-lg p-2 hover:bg-stone-100" aria-label="Mes anterior">
           <ChevronLeft className="size-5" />
         </button>

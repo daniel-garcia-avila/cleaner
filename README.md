@@ -16,6 +16,7 @@ propietarios. Funciona en el móvil y en el ordenador.
 | **Limpiadoras** | Fichas con teléfono y % habitual; muestra cuánto le debes |
 | **Propietarios** | Fichas de contacto y sus casas |
 | **Tipos de servicio** | Tus cuotas: precio y % por defecto |
+| **Apariencia** | Modo claro, oscuro o automático (según el sistema). Menú lateral o «Más» |
 
 ### Cómo se calcula el dinero
 
@@ -32,6 +33,7 @@ propietarios. Funciona en el móvil y en el ordenador.
 - **Frontend**: React 19 + Vite + TypeScript + Tailwind CSS 4 + React Router
 - **Backend**: [Supabase](https://supabase.com) (Postgres + login). No hay servidor propio.
 - **Hosting**: Vercel (o cualquier hosting de webs estáticas)
+- **Modo oscuro**: los colores se definen en `src/index.css`. Usa `bg-superficie` (no `bg-white`) y `bg-acento` para que las pantallas nuevas funcionen en oscuro sin más cambios.
 
 ```
 cleaner/

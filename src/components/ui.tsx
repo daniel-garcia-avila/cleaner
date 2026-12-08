@@ -16,9 +16,9 @@ function cx(...clases: (string | false | null | undefined)[]) {
 type Variante = 'primario' | 'secundario' | 'peligro' | 'fantasma'
 
 const estilosBoton: Record<Variante, string> = {
-  primario: 'bg-marca-700 text-white hover:bg-marca-800 shadow-sm',
-  secundario: 'bg-white text-stone-800 border border-stone-300 hover:bg-stone-100',
-  peligro: 'bg-white text-red-700 border border-red-200 hover:bg-red-50',
+  primario: 'bg-acento text-white hover:bg-acento-hover shadow-sm',
+  secundario: 'bg-superficie text-stone-800 border border-stone-300 hover:bg-stone-100',
+  peligro: 'bg-superficie text-red-700 border border-red-200 hover:bg-red-50',
   fantasma: 'text-stone-700 hover:bg-stone-100',
 }
 
@@ -46,7 +46,7 @@ export function Boton({
       disabled={disabled || cargando}
       className={cx(
         'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500 focus-visible:ring-offset-2',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500 focus-visible:ring-offset-2 focus-visible:ring-offset-superficie',
         'disabled:cursor-not-allowed disabled:opacity-60',
         pequeno ? 'min-h-9 px-3 text-sm' : 'min-h-11 px-4',
         estilosBoton[variante],
@@ -76,7 +76,7 @@ export function BotonEnlace({
       to={to}
       className={cx(
         'inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-medium transition-colors',
-        'focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500 focus-visible:ring-offset-2',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-marca-500 focus-visible:ring-offset-2 focus-visible:ring-offset-superficie',
         estilosBoton[variante],
       )}
     >
@@ -117,7 +117,7 @@ export function Campo({ etiqueta, error, ayuda, obligatorio, children, htmlFor }
 
 const estiloInput = (error?: string) =>
   cx(
-    'min-h-11 w-full rounded-lg border bg-white px-3 text-base text-stone-900 placeholder:text-stone-400',
+    'min-h-11 w-full rounded-lg border bg-superficie px-3 text-base text-stone-900 placeholder:text-stone-400',
     'focus:outline-none focus:ring-2 focus:ring-marca-500 focus:border-marca-500',
     'disabled:bg-stone-100 disabled:text-stone-500',
     error ? 'border-red-400' : 'border-stone-300',
@@ -188,7 +188,7 @@ export function Casilla({
 // ----------------------------------------------------------------- Estructura
 export function Tarjeta({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx('rounded-xl border border-stone-200 bg-white shadow-sm', className)}>
+    <div className={cx('rounded-xl border border-stone-200 bg-superficie shadow-sm', className)}>
       {children}
     </div>
   )
@@ -262,7 +262,7 @@ export function Vacio({
   accion?: ReactNode
 }) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-dashed border-stone-300 bg-white px-6 py-12 text-center">
+    <div className="flex flex-col items-center rounded-xl border border-dashed border-stone-300 bg-superficie px-6 py-12 text-center">
       <div className="mb-3 rounded-full bg-marca-50 p-3 text-marca-700">{icono}</div>
       <p className="font-medium text-stone-800">{titulo}</p>
       {texto && <p className="mt-1 max-w-sm text-sm text-stone-500">{texto}</p>}
