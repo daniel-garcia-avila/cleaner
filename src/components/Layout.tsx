@@ -11,6 +11,7 @@ import {
   Users,
   Wallet,
   Building2,
+  Package,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import { useAuth } from '../lib/auth'
@@ -26,6 +27,7 @@ const principales: Enlace[] = [
   { to: '/', texto: 'Inicio', icono: Home },
   { to: '/servicios', texto: 'Servicios', icono: CalendarDays },
   { to: '/casas', texto: 'Casas', icono: Building2 },
+  { to: '/inventario', texto: 'Inventario', icono: Package },
   { to: '/pagos', texto: 'Pagos', icono: Wallet },
 ]
 
@@ -103,14 +105,14 @@ export function Layout() {
         className="safe-bottom fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-superficie md:hidden"
         aria-label="Principal"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {[...principales, { to: '/mas', texto: 'Más', icono: Menu }].map(({ to, texto, icono: Icono }) => (
             <NavLink
               key={to}
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-2 text-xs font-medium ${
+                `flex min-w-0 flex-col items-center gap-0.5 py-2 text-[11px] font-medium ${
                   isActive ? 'text-marca-700' : 'text-stone-500'
                 }`
               }

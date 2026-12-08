@@ -43,6 +43,29 @@ export interface TipoServicio {
   activo: boolean
 }
 
+export type CategoriaProducto = 'limpieza' | 'material' | 'consumible' | 'otro'
+
+export interface Producto {
+  id: string
+  nombre: string
+  categoria: CategoriaProducto
+  unidad: string
+  /** Envases o unidades llenas en reserva */
+  cantidad: number
+  /** Lo que queda del envase abierto (0-100). null = no se controla */
+  porcentaje_restante: number | null
+  stock_minimo: number | null
+  ubicacion: string | null
+  coste_unitario: number | null
+  proveedor: string | null
+  notas: string | null
+  activo: boolean
+  /** Calculado: cantidad + % / 100 */
+  stock_estimado: number
+  /** Calculado: stock_estimado <= stock_minimo */
+  por_reponer: boolean
+}
+
 export interface Servicio {
   id: string
   casa_id: string

@@ -4,7 +4,16 @@
  * lo muestran con mensajeError().
  */
 import { supabase } from './supabase'
-import type { Casa, Categoria, Estado, Limpiadora, Propietario, Servicio, TipoServicio } from './types'
+import type {
+  Casa,
+  Categoria,
+  Estado,
+  Limpiadora,
+  Producto,
+  Propietario,
+  Servicio,
+  TipoServicio,
+} from './types'
 
 type Respuesta<T> = PromiseLike<{ data: T | null; error: unknown }>
 
@@ -14,7 +23,7 @@ async function ejecutar<T>(consulta: Respuesta<T>): Promise<T> {
   return data as T
 }
 
-type Tabla = 'propietarios' | 'casas' | 'limpiadoras' | 'tipos_servicio' | 'servicios'
+type Tabla = 'propietarios' | 'casas' | 'limpiadoras' | 'tipos_servicio' | 'servicios' | 'productos'
 
 /** Crea (sin id) o actualiza (con id) una fila y la devuelve. */
 async function guardar<T>(tabla: Tabla, valores: Record<string, unknown>, id?: string): Promise<T> {
@@ -147,6 +156,45 @@ export const serviciosApi = {
     ejecutar(supabase.from('servicios').update(campos).in('id', ids)),
 
   borrar: (id: string) => borrar('servicios', id),
+}
+
+// ---------------------------------------------------------------- Inventario
+export type ProductoEditable = Omit<Producto, 'id' | 'stock_estimado' | 'por_reponer'>
+
+function normalizarProducto(p: Producto): Producto {
+  const n = (v: number | null) => (v === null ? null : Number(v))
+  return {
+    ...p,
+    cantidad: Number(p.cantidad),
+    porcentaje_restante: n(p.porcentaje_restante),
+    stock_minimo: n(p.stock_minimo),
+    coste_unitario: n(p.coste_unitario),
+    stock_estimado: Number(p.stock_estimado),
+  }
+}
+
+export const productosApi = {
+  listar: async () =>
+    (await ejecutar<Producto[]>(supabase.from('productos').select('*').order('nombre'))).map(
+      normalizarProducto,
+    ),
+  obtener: async (id: string) =>
+    normalizarProducto(
+      await ejecutar<Producto>(supabase.from('productos').select('*').eq('id', id).single()),
+    ),
+  guardar: (valores: ProductoEditable, id?: string) =>
+    guardar<Producto>('productos', valores as unknown as Record<string, unknown>, id),
+  /** Cambio rápido (cantidad o %) desde la lista. Devuelve el producto actualizado. */
+  actualizarStock: async (
+    id: string,
+    campos: Partial<Pick<Producto, 'cantidad' | 'porcentaje_restante'>>,
+  ) =>
+    normalizarProducto(
+      await ejecutar<Producto>(
+        supabase.from('productos').update(campos).eq('id', id).select().single(),
+      ),
+    ),
+  borrar: (id: string) => borrar('productos', id),
 }
 
 // ---------------------------------------------------------------- Auth

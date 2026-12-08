@@ -11,6 +11,7 @@ propietarios. Funciona en el móvil y en el ordenador.
 | **Inicio** | Beneficio del mes, lo que te deben y lo que debes, servicios por marcar como hechos y próximos 7 días |
 | **Servicios** | Limpiezas y alquileres por mes, con filtros. Alta, edición, duplicado y borrado |
 | **Casas** | Catálogo con dirección, propietario, características, notas e historial de servicios |
+| **Inventario** | Productos de limpieza, material y consumibles: reserva, % del envase abierto, mínimo y aviso de «Reponer». Ajustes rápidos desde la lista (−1, +1, abrir envase nuevo, barra de %) |
 | **Cobros y pagos** | Qué te deben los clientes y qué debes a cada limpiadora y propietario. Se marca pagado de uno en uno o por persona |
 | **Resumen mensual** | Beneficio, facturación, reparto por limpiadora, por propietario y por casa |
 | **Limpiadoras** | Fichas con teléfono y % habitual; muestra cuánto le debes |
@@ -133,4 +134,6 @@ recargar y unas cabeceras de seguridad básicas.
 6. **Gastos y materiales** por servicio, para ver el beneficio real.
 7. **Limpiezas recurrentes** (cada lunes, cada 15 días…) en lugar de duplicar.
 8. **Checklist con fotos** del antes y el después.
+10. **Historial de inventario**: registro de entradas/salidas y consumo de material por servicio (coste real de cada limpieza).
+11. **Lista de la compra** generada a partir de lo que está «por reponer».
 9. Instalar como app en el móvil (PWA) y funcionamiento sin conexión.

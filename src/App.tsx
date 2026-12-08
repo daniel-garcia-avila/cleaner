@@ -18,6 +18,8 @@ import { ServiciosPage } from './pages/servicios/ServiciosPage'
 import { ServicioFormPage } from './pages/servicios/ServicioFormPage'
 import { PagosPage } from './pages/pagos/PagosPage'
 import { ResumenPage } from './pages/resumen/ResumenPage'
+import { InventarioPage } from './pages/inventario/InventarioPage'
+import { ProductoFormPage } from './pages/inventario/ProductoFormPage'
 
 function FaltaConfiguracion() {
   return (
@@ -62,6 +64,8 @@ function Rutas() {
         <Route path="limpiadoras/:id" element={<LimpiadoraFormPage />} />
         <Route path="tipos" element={<TiposPage />} />
         <Route path="tipos/:id" element={<TipoFormPage />} />
+        <Route path="inventario" element={<InventarioPage />} />
+        <Route path="inventario/:id" element={<ProductoFormPage />} />
         <Route path="pagos" element={<PagosPage />} />
         <Route path="resumen" element={<ResumenPage />} />
         <Route path="mas" element={<MasPage />} />

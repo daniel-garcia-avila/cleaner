@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { Building2, CalendarCheck, CheckCircle2, Circle, Plus, Users } from 'lucide-react'
-import { casasApi, limpiadorasApi, serviciosApi } from '../lib/api'
+import { AlertTriangle, Building2, CalendarCheck, CheckCircle2, Circle, Plus, Users } from 'lucide-react'
+import { casasApi, limpiadorasApi, productosApi, serviciosApi } from '../lib/api'
 import { mensajeError } from '../lib/errores'
 import { capitalizar, euros, fecha, hoyISO, mesActual, rangoMes, sumarDias } from '../lib/format'
 import type { Servicio } from '../lib/types'
@@ -48,6 +48,8 @@ export function InicioPage() {
   const mes = useData(() => serviciosApi.listar({ desde, hasta, estado: 'realizado' }), [desde])
   const casas = useData(casasApi.listar)
   const limpiadoras = useData(limpiadorasApi.listar)
+  const productos = useData(productosApi.listar)
+  const porReponer = (productos.data ?? []).filter((p) => p.activo && p.por_reponer)
 
   const [marcando, setMarcando] = useState<string | null>(null)
   const [errorAccion, setErrorAccion] = useState<string | null>(null)
@@ -116,6 +118,16 @@ export function InicioPage() {
         </div>
       )}
       {errorAccion && <div className="mb-4"><MensajeError mensaje={errorAccion} /></div>}
+
+      {porReponer.length > 0 && (
+        <Link to="/inventario" className="mb-6 flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900 hover:border-amber-700">
+          <AlertTriangle className="size-5 shrink-0 text-amber-700" />
+          <span className="flex-1">
+            <strong>Material por reponer:</strong> {porReponer.slice(0, 3).map((p) => p.nombre).join(', ')}
+            {porReponer.length > 3 && ` y ${porReponer.length - 3} más`}
+          </span>
+        </Link>
+      )}
 
       {agenda.loading && <Cargando />}
       {agenda.error && <MensajeError mensaje={agenda.error} onReintentar={agenda.recargar} />}
